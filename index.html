@@ -388,6 +388,20 @@ const SCRIPT_URL = localStorage.getItem('kara_script_url') || '';
 const KEY='kara_v5';
 let S = {quotes:[],library:[]};
 
+// ── App state ─────────────────────────────────
+let activeQid=null,currentTab='quotes',editingLibId=null;
+let libFilter='all',libSearch='',libVendor='all';
+let activePi=null;
+let _saveTimer=null;
+let _addingRow=false;
+
+// ── Utilities ─────────────────────────────────
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function $f(n){return'$'+(Math.round(n*100)/100).toFixed(2);}
+function today(){return new Date().toISOString().slice(0,10);}
+function fmtDate(d){if(!d)return'—';const p=d.split('-');return`${p[1]}/${p[2]}/${p[0].slice(2)}`;}
+
 // ── Sync state ────────────────────────────────
 let _syncTimer=null;
 let _syncing=false;
